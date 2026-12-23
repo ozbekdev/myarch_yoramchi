@@ -109,4 +109,14 @@ pub const STRINGS: Translations = Translations {
 
     notif_updates_title: "Жаңартулар бар",
     notif_updates_body_prefix: "Жүйе және AUR пакеттері үшін жаңартулар:",
+
+    sudo_title: "Әкімші құпиясөзі",
+    sudo_desc: "Бұл әрекетті орындау үшін sudo құпиясөзіңізді енгізіңіз:",
+    sudo_placeholder: "Sudo құпиясөзі...",
+    sudo_btn_cancel: "Болдырмау",
+    sudo_btn_confirm: "Растау",
+    sudo_btn_checking: "Тексерілуде...",
+    sudo_err_empty: "Құпиясөзді енгізіңіз.",
+    sudo_err_wrong_password: "Құпиясөз қате. Қайта көріңіз.",
+    sudo_err_not_allowed: "Сізде sudo арқылы әкімші әрекеттерін орындау рұқсаты жоқ.",
 };

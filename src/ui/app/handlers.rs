@@ -1,6 +1,7 @@
 use super::reboot_dialog::show_reboot_prompt;
 use super::render_all;
 use super::state::AppState;
+use super::sudo_dialog::prompt_sudo_and_run;
 use crate::config::{LanguageCode, ThemeMode};
 use crate::core::aur::AurPackage;
 use crate::core::autostart;
@@ -28,18 +29,31 @@ fn poll_command(
     cmd: String,
     on_done: impl FnOnce(&mut AppState, bool) + 'static,
 ) {
-    let rx = run_interactive_command(cmd);
-    let mut on_done = Some(on_done);
-    glib::timeout_add_local(Duration::from_millis(250), move || match rx.try_recv() {
-        Ok(CommandOutcome::Finished { ok, .. }) => {
-            if let Some(cb) = on_done.take() {
-                cb(&mut state.borrow_mut(), ok);
+    let (parent, t) = {
+        let s = state.borrow();
+        let parent = s
+            .active_section
+            .as_ref()
+            .map(|(_, w)| w.clone())
+            .unwrap_or_else(|| s.home_window.clone().upcast());
+        (parent, Translations::for_language(s.config.language))
+    };
+
+    let cmd_for_run = cmd.clone();
+    prompt_sudo_and_run(&parent, t, &cmd, move || {
+        let rx = run_interactive_command(cmd_for_run);
+        let mut on_done = Some(on_done);
+        glib::timeout_add_local(Duration::from_millis(250), move || match rx.try_recv() {
+            Ok(CommandOutcome::Finished { ok, .. }) => {
+                if let Some(cb) = on_done.take() {
+                    cb(&mut state.borrow_mut(), ok);
+                }
+                render_all(&state);
+                glib::ControlFlow::Break
             }
-            render_all(&state);
-            glib::ControlFlow::Break
-        }
-        Err(std::sync::mpsc::TryRecvError::Empty) => glib::ControlFlow::Continue,
-        Err(std::sync::mpsc::TryRecvError::Disconnected) => glib::ControlFlow::Break,
+            Err(std::sync::mpsc::TryRecvError::Empty) => glib::ControlFlow::Continue,
+            Err(std::sync::mpsc::TryRecvError::Disconnected) => glib::ControlFlow::Break,
+        });
     });
 }
 

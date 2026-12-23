@@ -108,4 +108,14 @@ pub const STRINGS: Translations = Translations {
 
     notif_updates_title: "Доступны обновления",
     notif_updates_body_prefix: "Обновления для системных и AUR пакетов:",
+
+    sudo_title: "Пароль администратора",
+    sudo_desc: "Введите пароль sudo для выполнения этого действия:",
+    sudo_placeholder: "Пароль sudo...",
+    sudo_btn_cancel: "Отмена",
+    sudo_btn_confirm: "Подтвердить",
+    sudo_btn_checking: "Проверка...",
+    sudo_err_empty: "Пожалуйста, введите пароль.",
+    sudo_err_wrong_password: "Неверный пароль. Попробуйте снова.",
+    sudo_err_not_allowed: "У вас нет прав sudo для выполнения действий администратора.",
 };

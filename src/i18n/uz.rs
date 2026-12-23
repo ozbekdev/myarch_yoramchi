@@ -109,4 +109,14 @@ pub const STRINGS: Translations = Translations {
 
     notif_updates_title: "Yangilanişlar mavjud",
     notif_updates_body_prefix: "Tizim va AUR paketlari uçun yangilanişlar:",
+
+    sudo_title: "Administrator paroli",
+    sudo_desc: "Uşbu amalni bajariş uçun sudo parolingizni kiriting:",
+    sudo_placeholder: "Sudo paroli...",
+    sudo_btn_cancel: "Bekor qiliş",
+    sudo_btn_confirm: "Tasdiqlaş",
+    sudo_btn_checking: "Tekşirilmoqda...",
+    sudo_err_empty: "Iltimos, parolni kiriting.",
+    sudo_err_wrong_password: "Parol notõğri. Qayta urinib kõring.",
+    sudo_err_not_allowed: "Sizda sudo orqali administrator amallarini bajariş ruxsati yõq.",
 };

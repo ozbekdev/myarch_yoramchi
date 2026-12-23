@@ -108,4 +108,14 @@ pub const STRINGS: Translations = Translations {
 
     notif_updates_title: "Updates Available",
     notif_updates_body_prefix: "Available updates for system and AUR packages:",
+
+    sudo_title: "Administrator Password",
+    sudo_desc: "Enter your sudo password to run this action:",
+    sudo_placeholder: "Sudo password...",
+    sudo_btn_cancel: "Cancel",
+    sudo_btn_confirm: "Confirm",
+    sudo_btn_checking: "Verifying...",
+    sudo_err_empty: "Please enter your password.",
+    sudo_err_wrong_password: "Incorrect password. Please try again.",
+    sudo_err_not_allowed: "You do not have sudo permission to perform administrator actions.",
 };

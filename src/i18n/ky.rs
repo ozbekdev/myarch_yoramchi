@@ -109,4 +109,14 @@ pub const STRINGS: Translations = Translations {
 
     notif_updates_title: "Жаңыртуулар бар",
     notif_updates_body_prefix: "Тутум жана AUR пакеттери үчүн жаңыртуулар:",
+
+    sudo_title: "Администратор сырсөзү",
+    sudo_desc: "Бул аракетти аткаруу үчүн sudo сырсөзүңүздү киргизиңиз:",
+    sudo_placeholder: "Sudo сырсөзү...",
+    sudo_btn_cancel: "Жокко чыгаруу",
+    sudo_btn_confirm: "Ырастоо",
+    sudo_btn_checking: "Текшерилүүдө...",
+    sudo_err_empty: "Сырсөздү киргизиңиз.",
+    sudo_err_wrong_password: "Сырсөз туура эмес. Кайра аракет кылыңыз.",
+    sudo_err_not_allowed: "Сизде sudo аркылуу администратор аракеттерин аткаруу уруксаты жок.",
 };

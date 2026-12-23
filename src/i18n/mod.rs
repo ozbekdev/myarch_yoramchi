@@ -127,6 +127,17 @@ pub struct Translations {
     // Background update notification
     pub notif_updates_title: &'static str,
     pub notif_updates_body_prefix: &'static str,
+
+    // Sudo password prompt
+    pub sudo_title: &'static str,
+    pub sudo_desc: &'static str,
+    pub sudo_placeholder: &'static str,
+    pub sudo_btn_cancel: &'static str,
+    pub sudo_btn_confirm: &'static str,
+    pub sudo_btn_checking: &'static str,
+    pub sudo_err_empty: &'static str,
+    pub sudo_err_wrong_password: &'static str,
+    pub sudo_err_not_allowed: &'static str,
 }
 
 impl Translations {

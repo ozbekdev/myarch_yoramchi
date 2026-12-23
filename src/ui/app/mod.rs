@@ -3,6 +3,7 @@ mod home_window;
 mod reboot_dialog;
 mod section_window;
 mod state;
+mod sudo_dialog;
 
 use crate::config::storage::load_config;
 use crate::core::autostart;
