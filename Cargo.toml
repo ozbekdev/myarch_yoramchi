@@ -1,0 +1,9 @@
+[package]
+name = "yordamchi"
+version = "0.1.0"
+edition = "2021"
+description = "Arch Linux yordamchi dasturi (Rust + GTK4)"
+
+[dependencies]
+gtk4 = "0.9.7"
+anyhow = "1.0"

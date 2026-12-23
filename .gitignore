@@ -1,0 +1,21 @@
+# Rust / Cargo build outputs
+/target/
+
+# Arch Linux packaging artifacts & temporary build files
+/packaging/pkg/
+/packaging/src/
+/packaging/yordamchi
+/packaging/yordamchi.svg
+/packaging/*.pkg.tar.zst
+/packaging/*.pkg.tar.zst.sig
+
+# Built distributable packages & signatures
+/dist/
+
+# Editor / OS files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+# Maintainer: Yordamchi Maintainers
+pkgname=yordamchi
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Arch Linux helper app written in Rust + GTK4"
+arch=('x86_64')
+url="https://github.com/yordamchi/yordamchi"
+license=('MIT')
+depends=('gtk4' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
+optdepends=(
+    'paru: install and search AUR packages'
+    'reflector: fetch and rank Arch Linux mirrors'
+)
+source=('yordamchi' 'yordamchi.desktop' 'yordamchi.svg')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+
+package() {
+    install -Dm755 "${srcdir}/yordamchi" "${pkgdir}/usr/bin/yordamchi"
+    install -Dm644 "${srcdir}/yordamchi.desktop" "${pkgdir}/usr/share/applications/yordamchi.desktop"
+    install -Dm644 "${srcdir}/yordamchi.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/yordamchi.svg"
+}

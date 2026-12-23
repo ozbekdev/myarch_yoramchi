@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Yordamchi
+Comment=Arch Linux system assistant
+Comment[uz]=Arch Linux uçun yordamçi dastur
+Comment[ru]=Помощник для Arch Linux
+Exec=/usr/bin/yordamchi
+Icon=yordamchi
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true
